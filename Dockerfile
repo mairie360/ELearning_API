@@ -33,7 +33,7 @@ RUN touch src/main.rs src/lib.rs && cargo build --release --locked
 # port (`PORT`, 3006) and never writes to the filesystem (attachments are
 # presigned locally and live in S3). The binary stays owned by root (read +
 # execute only for the runtime user).
-FROM gcr.io/distroless/cc-debian13:nonroot@sha256:532c7a94f9e96ba9db75eb9388f4227751131c7cb0a411d1a8521af4096135de
+FROM gcr.io/distroless/cc-debian13:nonroot@sha256:147226966a55b5d45e282d5c504872f2b0abcc2ef2a3a7eba44f8e175f872bdd
 WORKDIR /app
 
 COPY --from=builder /usr/src/app/target/release/elearning_api /app/elearning-api
